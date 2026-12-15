@@ -1,7 +1,7 @@
 // Macaron's service worker: the site works offline once opened.
 // The page and its files: from the cache, refreshed in the background. The library: from the network
 // when there is one, else the last copy. Clips never change (named after their text), so the cache is enough.
-const SHELL = 'macaron-shell-1';
+const SHELL = 'macaron-shell-2';
 const DATA = 'macaron-data-1';
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest',
   'fonts/cormorant-garamond.woff2', 'fonts/cormorant-garamond-italic.woff',

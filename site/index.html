@@ -147,23 +147,79 @@
     </form>
   </section>
 
-  <!-- Unlocked -->
+  <!-- Unlocked: home, the library of episodes -->
   <main id="home" class="home" hidden>
     <div class="greet">
       <h1 class="serif"><span id="hello">Bonsoir.</span><em>Un mot de plus&nbsp;?</em></h1>
       <p id="stats"></p>
     </div>
+    <section class="library" aria-labelledby="library-title">
+      <div class="library-head"><h2 id="library-title" class="serif">Ma bibliothèque</h2><span>tap a book</span></div>
+      <div id="shelves"></div>
+      <p class="library-key"><span><i class="key-ribbon"></i>ribbon = words heard</span><span><b class="star">★</b> best quiz 80% or more</span></p>
+      <p class="empty" id="empty" hidden>Pas encore de livres. Envoie un épisode depuis Dual Subs, il arrive ici quelques minutes après.</p>
+    </section>
+    <footer class="foot dark">
+      <p>Sentences from <a href="https://tatoeba.org" target="_blank" rel="noopener">Tatoeba</a> (CC BY 2.0 FR). Voice: Piper “Tom”.</p>
+      <button type="button" id="lock-again" class="link">Verrouiller</button>
+    </footer>
+  </main>
+
+  <!-- One episode: its words and the quiz button -->
+  <main id="episode" class="episode" hidden>
+    <header class="ephead">
+      <button type="button" class="back" id="ep-back">← Ma bibliothèque</button>
+      <div class="kicker" id="ep-kicker"></div>
+      <h1 class="serif" id="ep-title"></h1>
+      <div class="prog"><span id="ep-heard"></span><span id="ep-best"></span></div>
+      <div class="bar"><i id="ep-bar"></i></div>
+      <button type="button" class="quizbtn" id="quiz-open">✦ Quiz</button>
+    </header>
     <div class="sheet">
-      <nav class="tags" id="tags" aria-label="Épisodes"></nav>
-      <div class="ep" id="ep"></div>
       <div id="words"></div>
-      <p class="empty" id="empty" hidden>Pas encore de mots. Envoie un épisode depuis Dual Subs, il arrive ici quelques minutes après.</p>
-      <footer class="foot">
-        <p>Sentences from <a href="https://tatoeba.org" target="_blank" rel="noopener">Tatoeba</a> (CC BY 2.0 FR). Voice: Piper “Tom”.</p>
-        <button type="button" id="lock-again" class="link">Verrouiller</button>
-      </footer>
     </div>
   </main>
+
+  <!-- The quiz -->
+  <main id="quiz" class="quiz" hidden>
+    <div class="qtop">
+      <div class="qline"><button type="button" class="qclose" id="quiz-close" aria-label="Arrêter le quiz">✕</button><span id="q-count"></span><span id="q-score"></span></div>
+      <div class="qbar"><i id="q-bar"></i></div>
+      <div class="qkind"><span id="q-kind"></span></div>
+    </div>
+    <div class="qcard" id="q-card"></div>
+    <div class="answers" id="q-answers"></div>
+    <div class="reveal" id="q-reveal" hidden></div>
+    <button type="button" class="next" id="q-next" hidden>Suivant →</button>
+  </main>
+
+  <!-- Quiz results -->
+  <main id="results" class="results" hidden>
+    <div class="res">
+      <div class="score serif"><span id="r-score"></span><small id="r-total"></small></div>
+      <div class="msg serif" id="r-msg"></div>
+      <p id="r-best"></p>
+    </div>
+    <div class="miss" id="r-missed"></div>
+    <div class="btns">
+      <button type="button" class="btn2 gold" id="r-redo"></button>
+      <button type="button" class="btn2 line" id="r-new">New quiz</button>
+      <button type="button" class="btn2 plain" id="r-back">Back to the episode</button>
+    </div>
+  </main>
+
+  <!-- How many words? -->
+  <div class="picker" id="picker" hidden>
+    <div class="dim" id="picker-dim"></div>
+    <div class="pick-sheet" role="dialog" aria-labelledby="picker-title">
+      <div class="grab"></div>
+      <h3 class="serif" id="picker-title">Combien de mots ?</h3>
+      <p>Shuffled differently every time.</p>
+      <div class="opts" id="picker-opts"></div>
+      <p class="mix">Questions mix: <em>meaning</em> · <em>reverse</em> · <em>listening</em> · <em>sentence</em></p>
+      <button type="button" class="quizbtn" id="picker-go">Commencer</button>
+    </div>
+  </div>
 
   <script src="app.js"></script>
 </body>

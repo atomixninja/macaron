@@ -25,7 +25,12 @@ To try the builder locally (Python ≤ 3.14, ffmpeg, the files the workflow down
 
 `site/` is a small offline web app (installable from Safari's "Add to Home Screen"): `index.html` holds the
 twilight scene (an original drawing, animated in `style.css`), `app.js` unlocks the library and plays the clips,
-`sw.js` keeps everything for offline use. The icon is drawn in `tools/icon.html` and rendered by `tools/icons.sh`.
+`sw.js` keeps everything for offline use.
+
+Home shows each episode as a book on a shelf (a gold ribbon for the words heard, a star for a best quiz of 80% or
+more). An episode's page lists its words and has a **Quiz**: 10, 25 or all the words, reshuffled every time, mixing
+four kinds of question (meaning, reverse, listening, fill the gap in the example sentence). Progress and best scores
+stay on the phone (localStorage). The icon is drawn in `tools/icon.html` and rendered by `tools/icons.sh`.
 
 ## Credits
 
