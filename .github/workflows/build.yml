@@ -59,11 +59,12 @@ jobs:
           [ -f fr_FR-tom-medium.onnx.json ] || curl -sfLO $V/fr_FR-tom-medium.onnx.json
           echo "bf65074ccdeeeeaa832e75edb1c0a513c01c9a972bdf085ff8a6e71ea234fd41  fr_FR-tom-medium.onnx" | sha256sum -c
 
+      # ffmpeg comes with the imageio-ffmpeg package (no apt: the runner's package lists can fail to update).
       - name: Tools
         if: steps.inbox.outputs.count != '0'
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
           pip install -q -r tools/requirements.txt
+          python -c "import sys; sys.path.insert(0, 'tools'); import build, subprocess; print(subprocess.run([build.ffmpeg(), '-version'], capture_output=True, text=True, check=True).stdout.splitlines()[0])"
 
       - name: Build
         if: steps.inbox.outputs.count != '0'

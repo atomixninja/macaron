@@ -3,3 +3,4 @@ numpy>=2
 scipy>=1.13
 pyloudnorm==0.2.0
 cryptography>=44
+imageio-ffmpeg>=0.5

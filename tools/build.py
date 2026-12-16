@@ -14,7 +14,7 @@ The same scheme is used by the site (app.js) and by Dual Subs (vocab.js): keep L
   MACARON_PASSCODE=… python tools/build.py --cache <folder with Tatoeba files and Tom's voice>
   MACARON_PASSCODE=… python tools/build.py seal list.json     # lock a list by hand (for tests)
 """
-import argparse, bz2, hashlib, hmac, io, json, math, os, re, subprocess, sys, tempfile, unicodedata, wave
+import argparse, bz2, hashlib, hmac, io, json, math, os, re, shutil, subprocess, sys, tempfile, unicodedata, wave
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
@@ -116,10 +116,20 @@ class Sentences:
 
 # ---------- Voice ----------
 
+def ffmpeg():
+    """ffmpeg from the system if there is one (the Mac), else the copy that comes with the imageio-ffmpeg package."""
+    found = shutil.which('ffmpeg')
+    if found:
+        return found
+    import imageio_ffmpeg
+    return imageio_ffmpeg.get_ffmpeg_exe()
+
+
 class Tom:
     def __init__(self, model):
         from piper import PiperVoice
         self.voice = PiperVoice.load(str(model))
+        self.ffmpeg = ffmpeg()
 
     def record(self, text):
         """Tom says the text; returns a mono AAC .m4a, trimmed and levelled like Blobby's clips."""
@@ -146,7 +156,7 @@ class Tom:
         ceiling = 10 ** ((PEAK_DB - 1.5) / 20)
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / 'clip.m4a'
-            subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(rate), '-ac', '1', '-i', '-',
+            subprocess.run([self.ffmpeg, '-v', 'error', '-f', 'f32le', '-ar', str(rate), '-ac', '1', '-i', '-',
                             '-af', f'aresample={rate * 4},alimiter=limit={ceiling:.4f}:attack=1:release=40:level=false,aresample={rate}',
                             '-c:a', 'aac', '-b:a', '80k', '-movflags', '+faststart', str(out)], input=pcm, check=True)
             return out.read_bytes()
